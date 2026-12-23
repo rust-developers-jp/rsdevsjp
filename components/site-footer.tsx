@@ -1,9 +1,12 @@
 import Link from "next/link"
+import { getExternalLinkProps } from "@/lib/utils"
+import { CtaSection } from "./cta-section"
 
 const footerLinks = {
   Navigation: [
     { label: "About", href: "/#about" },
     { label: "Activity", href: "/#activity" },
+    { label: "Blog", href: "/blog" },
     {
       label: "Contact",
       href: "mailto:contact@mail.rust-lang.jp",
@@ -25,48 +28,45 @@ const footerLinks = {
   ],
 }
 
-function isExternalLink(href: string) {
-  return href.startsWith("http")
-}
-
 export function Footer() {
   return (
-    <footer className="border-t" role="contentinfo">
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
-        <div className="mb-12 grid gap-8 sm:mb-14 grid-cols-2 sm:gap-10 lg:grid-cols-4">
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
-              <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                {category}
-              </h3>
-              <ul className="flex flex-col gap-2">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-foreground transition-colors hover:text-primary"
-                      {...(isExternalLink(link.href)
-                        ? { target: "_blank", rel: "noreferrer" }
-                        : {})}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+    <footer
+      className="mx-auto flex w-full max-w-7xl flex-col gap-10 mt-4 rounded-lg page-px pb-[max(3.5rem,env(safe-area-inset-bottom))]"
+      role="contentinfo"
+    >
+      <CtaSection />
 
-        <div className="flex flex-col items-center justify-center gap-1 border-t border-dashed pt-8">
-          <p className="mx-auto text-center text-xs leading-relaxed text-muted-foreground">
-            © 2026 Rust Developers JP. All Rights Reserved.
-          </p>
-          <p className="mx-auto text-center text-[11px] text-muted-foreground/80">
-            本サイトのコンテンツはCC BY 4.0ライセンスの下で提供されています。<br />
-            「Rust Developers JP」はRust Teamとは無関係の非公式コミュニティです。
-          </p>
-        </div>
+      <div className="mb-8 grid grid-cols-2 gap-6 sm:mb-14 sm:gap-10 sm:px-4 lg:grid-cols-4">
+        {Object.entries(footerLinks).map(([category, links]) => (
+          <div key={category} className="min-w-0">
+            <h3 className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-muted-foreground wrap-break-word lg:mb-4">
+              {category}
+            </h3>
+            <ul className="flex flex-col gap-0 pointer-coarse:gap-0 lg:gap-1">
+              {links.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex min-h-11 items-center text-sm text-foreground transition-colors wrap-break-word hover:text-primary lg:min-h-8 pointer-coarse:min-h-11"
+                    {...getExternalLinkProps(link.href)}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex flex-col items-center justify-center gap-1 pt-6 sm:pt-8">
+        <p className="mx-auto text-center text-xs leading-relaxed text-muted-foreground wrap-break-word">
+          © 2026 Rust Developers JP. All Rights Reserved.
+        </p>
+        <p className="mx-auto text-center text-[11px] leading-relaxed text-muted-foreground/80 wrap-break-word">
+          本サイトのコンテンツはCC BY 4.0ライセンスの下で提供されています。<br />
+          「Rust Developers JP」はRust Teamとは無関係の非公式コミュニティです。
+        </p>
       </div>
     </footer>
   )
