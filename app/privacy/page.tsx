@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { LegalPage, LegalSection } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
@@ -54,42 +54,19 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main className="flex-1">
-      <section>
-        <div className="max-w-5xl mx-auto px-6 py-16 md:py-24">
-          <div className="max-w-3xl mx-auto">
-            <div className="mb-12">
-              <p className="text-sm font-mono text-muted-foreground mb-3">
-                Privacy Policy
-              </p>
-              <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-5">
-                プライバシーポリシー
-              </h1>
-              <p className="text-base md:text-lg leading-relaxed text-muted-foreground">
-                Rust Developers JP における個人情報および利用者情報の取り扱いについて定めています。
-              </p>
-              <p className="text-sm text-muted-foreground mt-4">
-                最終更新日: 2026年2月28日
-              </p>
-            </div>
-
-            <div className="space-y-8">
-              {sections.map((section) => (
-                <section key={section.title} className="space-y-3">
-                  <h2 className="text-xl md:text-2xl font-semibold tracking-tight">
-                    {section.title}
-                  </h2>
-                  <div className="space-y-3 text-sm md:text-base leading-7 text-muted-foreground whitespace-pre-line">
-                    {section.body.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    <LegalPage
+      eyebrow="Privacy Policy"
+      title="プライバシーポリシー"
+      description="Rust Developers JP における個人情報および利用者情報の取り扱いについて定めています。"
+      updatedAt="2026年2月28日"
+    >
+      {sections.map((section) => (
+        <LegalSection key={section.title} title={section.title}>
+          {section.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </LegalSection>
+      ))}
+    </LegalPage>
   );
 }

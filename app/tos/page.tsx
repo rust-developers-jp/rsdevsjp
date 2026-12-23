@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LegalPage, LegalSection } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "サーバールール",
@@ -102,7 +103,7 @@ function renderRichText(text: string) {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-600 hover:text-blue-800 underline"
+          className="text-blue-600 underline [overflow-wrap:anywhere] hover:text-blue-800"
         >
           {label}
         </a>
@@ -125,7 +126,7 @@ function renderRichText(text: string) {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-600 hover:text-blue-800 underline"
+          className="text-blue-600 underline [overflow-wrap:anywhere] hover:text-blue-800"
         >
           {part}
         </a>
@@ -149,52 +150,29 @@ function renderRichText(text: string) {
 
 export default function TosPage() {
   return (
-    <main className="flex-1">
-      <section>
-        <div className="max-w-5xl mx-auto px-6 py-16 md:py-24">
-          <div className="max-w-3xl mx-auto">
-            <div className="mb-12">
-              <p className="text-sm font-mono text-muted-foreground mb-3">
-                Server Rules
-              </p>
-              <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-5">
-                Rust Developers JP サーバールール
-              </h1>
-              <p className="text-base md:text-lg leading-relaxed text-muted-foreground">
-                Rust Developers JP におけるサーバールールについて定めています。
-              </p>
-              <p className="text-sm text-muted-foreground mt-4">
-                最終更新日: 2026年9月29日
-              </p>
-            </div>
-
-            <div className="space-y-8">
-              {sections.map((section) => (
-                <section key={section.title} className="space-y-3">
-                  <h2 className="text-xl md:text-2xl font-semibold tracking-tight">
-                    {section.title}
-                  </h2>
-                  <div className="space-y-3 text-sm md:text-base leading-7 text-muted-foreground whitespace-pre-line">
-                    {section.intro?.map((paragraph) => (
-                      <p key={paragraph}>{renderRichText(paragraph)}</p>
-                    ))}
-                    {section.bullets && (
-                      <ul className="list-disc space-y-1.5 pl-6">
-                        {section.bullets.map((bullet) => (
-                          <li key={bullet}>{renderRichText(bullet)}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {section.outro?.map((paragraph) => (
-                      <p key={paragraph}>{renderRichText(paragraph)}</p>
-                    ))}
-                  </div>
-                </section>
+    <LegalPage
+      eyebrow="Server Rules"
+      title="Rust Developers JP サーバールール"
+      description="Rust Developers JP におけるサーバールールについて定めています。"
+      updatedAt="2026年9月29日"
+    >
+      {sections.map((section) => (
+        <LegalSection key={section.title} title={section.title}>
+          {section.intro?.map((paragraph) => (
+            <p key={paragraph}>{renderRichText(paragraph)}</p>
+          ))}
+          {section.bullets && (
+            <ul className="list-disc space-y-1.5 pl-6">
+              {section.bullets.map((bullet) => (
+                <li key={bullet}>{renderRichText(bullet)}</li>
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+            </ul>
+          )}
+          {section.outro?.map((paragraph) => (
+            <p key={paragraph}>{renderRichText(paragraph)}</p>
+          ))}
+        </LegalSection>
+      ))}
+    </LegalPage>
   );
 }
