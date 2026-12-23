@@ -2,13 +2,17 @@ import { Highlighter } from "@/components/ui/highlighter"
 
 export function AboutSection() {
     return (
-        <section className="border-b bg-muted py-14 sm:py-18" id="about" aria-labelledby="about-heading">
-            <div className="mx-auto max-w-5xl px-4 sm:px-6">
-                <div className="flex max-w-3xl flex-col gap-4 text-sm leading-relaxed text-foreground sm:gap-5 sm:text-base">
+        <section
+            className="overflow-x-clip bg-muted py-[clamp(3.5rem,7vw,7rem)]"
+            id="about"
+            aria-labelledby="about-heading"
+        >
+            <div className="mx-auto max-w-5xl page-px">
+                <div className="flex min-w-0 max-w-3xl flex-col gap-4 text-base leading-relaxed text-foreground wrap-break-word sm:gap-5 sm:text-lg">
                     <h2 id="about-heading" className="sr-only">
                         About
                     </h2>
-                    <p>
+                    <p className="mb-4 text-xl font-semibold text-foreground sm:text-2xl">
                         <Highlighter action="underline" color="#f66a00">
                             <strong>Rust Developers JP</strong>
                         </Highlighter>

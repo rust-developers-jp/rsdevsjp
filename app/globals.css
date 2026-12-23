@@ -125,11 +125,46 @@
   }
 
   body {
-    @apply bg-background text-foreground overflow-x-hidden;
+    @apply bg-background text-foreground overflow-x-clip;
   }
 
   html {
     @apply font-sans;
     scroll-behavior: smooth;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Mobile-first horizontal container padding respecting safe areas on notched devices */
+@utility page-px {
+  padding-inline-start: max(1rem, env(safe-area-inset-left));
+  padding-inline-end: max(1rem, env(safe-area-inset-right));
+
+  @media (width >= 40rem) {
+    padding-inline-start: max(1.5rem, env(safe-area-inset-left));
+    padding-inline-end: max(1.5rem, env(safe-area-inset-right));
+  }
+}
+
+[data-rehype-pretty-code-figure] [data-rehype-pretty-code-title] + pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+[data-rehype-pretty-code-figure] code[data-line-numbers] {
+  counter-reset: line;
+}
+
+[data-rehype-pretty-code-figure] code > [data-line] {
+  display: inline-block;
+  min-width: 100%;
+}
+
+[data-rehype-pretty-code-figure] code > [data-line][data-highlighted-line] {
+  background-color: color-mix(in oklch, #f66a00 10%, transparent);
 }

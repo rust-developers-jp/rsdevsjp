@@ -1,45 +1,49 @@
 const useCases = [
     {
+        emoji: "🎈",
         title: "Rustを学び、交流できるイベント",
         description:
-            "コミュニティの活性化を目的として、Rustに関する様々なイベントを開催しています。技術や経験を共有し、Rustについての知見を深めることができる場を提供しています。",
+            "Rustに関する様々なイベントを開催しています。技術や経験を共有し、Rustについての知見を深めることができる場を提供しています。",
     },
     {
-        title: "Rust言語に関するコミュニティ内サポート",
+        emoji: "😉",
+        title: "コミュニティサポート",
         description:
-            "Rustに関する質問について、Discord内でできる限りの回答を行います。どんな質問であっても歓迎します。",
+            "Rustに関する質問について、Discord内でできる限りの回答を行っています。どんな質問でも歓迎します。",
     },
 ]
 
 export function ActivitySection() {
     return (
         <section id="activity" aria-labelledby="activity-heading">
-            <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-4 py-14 text-center sm:px-6 sm:py-20 md:border-l md:border-r md:border-dashed">
-                <div className="mb-10 sm:mb-12">
-                    <p className="mb-2 font-mono text-sm font-semibold uppercase tracking-widest text-primary">
-                        活動内容
-                    </p>
+            <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center page-px py-[clamp(3.5rem,8vw,7.5rem)] text-center">
+                <div className="mb-10 min-w-0 sm:mb-16">
                     <h2
                         id="activity-heading"
-                        className="text-2xl font-bold text-balance text-foreground font-sans sm:text-3xl md:text-4xl"
+                        className="text-[clamp(1.5rem,1.1rem+1.8vw,2.25rem)] leading-snug font-bold text-balance text-foreground wrap-break-word font-sans"
                     >
-                        私たちは様々な活動を通じて、Rustの普及とコミュニティの活性化に努めています
+                        私たちは様々な活動を通じてRustの普及とコミュニティの活性化に努めています
                     </h2>
                 </div>
-                <div className="grid max-w-3xl grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
-                    {useCases.map((useCase) => (
-                        <div
-                            key={useCase.title}
-                            className="group block rounded border border-border bg-background p-5 text-left sm:p-6"
-                        >
-                            <h3 className="mb-3 font-sans font-bold text-foreground transition-colors group-hover:text-primary">
-                                {useCase.title}
-                            </h3>
-                            <p className="text-sm leading-relaxed text-muted-foreground">
-                                {useCase.description}
-                            </p>
-                        </div>
-                    ))}
+                <div className="@container flex w-full items-center justify-center rounded-lg bg-muted/65 px-4 py-[clamp(2.5rem,7vw,7.5rem)] sm:px-6">
+                    <div className="grid w-full max-w-3xl grid-cols-1 gap-4 sm:gap-6 @xl:grid-cols-2">
+                        {useCases.map((useCase) => (
+                            <div
+                                key={useCase.title}
+                                className="group block min-w-0 rounded-md bg-background p-6 text-center wrap-break-word sm:p-7.5"
+                            >
+                                <p className="mb-6 text-5xl" aria-hidden="true">
+                                    {useCase.emoji}
+                                </p>
+                                <h3 className="mb-3 font-sans text-xl font-bold text-foreground transition-colors group-hover:text-primary">
+                                    {useCase.title}
+                                </h3>
+                                <p className="text-base leading-relaxed text-muted-foreground">
+                                    {useCase.description}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>

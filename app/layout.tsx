@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Alfa_Slab_One, Geist, Geist_Mono } from "next/font/google";
 import { Header } from "../components/site-header";
 import { Footer } from "../components/site-footer";
@@ -25,6 +25,12 @@ const icon = "/favicon.ico";
 const ogpIcon = "/ogp.webp";
 const siteName = "Rust Developers JP";
 const description = "日本のRust開発者コミュニティへようこそ！";
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(url),
   title: {
