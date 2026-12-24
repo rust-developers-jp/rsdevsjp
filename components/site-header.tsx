@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { getExternalLinkProps } from "@/lib/utils"
+import { getExternalLinkProps, withBasePath } from "@/lib/utils"
 
 const navLinks = [
     { label: "About", href: "/#about" },
@@ -42,7 +42,7 @@ export function Header() {
                         className="inline-flex min-h-11 min-w-11 shrink-0 items-center gap-3"
                     >
                         <Image
-                            src={"/assets/logo.webp"}
+                            src={withBasePath("/assets/logo.webp")}
                             alt="Rust Developers JP Logo"
                             width={463}
                             height={307}

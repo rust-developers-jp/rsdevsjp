@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { isExternalUrl } from "@/lib/utils";
+import { withBasePath } from "@/lib/utils";
 
 const BLOG_DIR = path.join(process.cwd(), "blog");
 
@@ -18,11 +18,7 @@ export type BlogPost = {
 };
 
 export function resolveBlogAssetUrl(src: string): string {
-  if (isExternalUrl(src)) {
-    return src;
-  }
-  const basePath = process.env.NEXT_PUBLIC_URL_PREFIX || "";
-  return `${basePath}${src}`;
+  return withBasePath(src);
 }
 
 const AUTHOR_AVATARS: Record<string, string> = {

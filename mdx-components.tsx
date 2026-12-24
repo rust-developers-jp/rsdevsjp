@@ -1,7 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
-import { cn, getExternalLinkProps } from "@/lib/utils";
+import { cn, getExternalLinkProps, withBasePath } from "@/lib/utils";
 
 function MdxLink({
   href = "",
@@ -218,13 +218,14 @@ const components: MDXComponents = {
     }
     return <input type={type} className={className} {...props} />;
   },
-  img: ({ className, alt = "", ...props }) => (
+  img: ({ className, alt = "", src, ...props }) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className={cn(
         "my-6 h-auto max-w-full rounded-lg border border-border",
         className
       )}
+      src={typeof src === "string" ? withBasePath(src) : src}
       loading="lazy"
       alt={alt}
       {...props}
