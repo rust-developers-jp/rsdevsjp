@@ -7,6 +7,7 @@ const footerLinks = {
     { label: "About", href: "/#about" },
     { label: "Activity", href: "/#activity" },
     { label: "Blog", href: "/blog" },
+    { label: "Members", href: "/members" },
     {
       label: "Contact",
       href: "mailto:contact@mail.rust-lang.jp",

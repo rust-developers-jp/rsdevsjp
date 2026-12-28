@@ -9,6 +9,7 @@ const navLinks = [
     { label: "About", href: "/#about" },
     { label: "Activity", href: "/#activity" },
     { label: "Blog", href: "/blog" },
+    { label: "Members", href: "/members" },
     {
         label: "Contact",
         href: "mailto:contact@rust-lang.jp",
