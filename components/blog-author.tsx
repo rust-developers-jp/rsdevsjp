@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 type BlogAuthorProps = {
@@ -15,9 +16,10 @@ export function BlogAuthor({
   className,
 }: BlogAuthorProps) {
   return (
-    <span
+    <Link
+      href="/members"
       className={cn(
-        "inline-flex min-w-0 items-center gap-2 text-sm text-muted-foreground",
+        "inline-flex min-w-0 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground",
         className
       )}
     >
@@ -35,6 +37,6 @@ export function BlogAuthor({
         fallbackIcon
       )}
       <span className="min-w-0 wrap-break-word">{name}</span>
-    </span>
+    </Link>
   );
 }
