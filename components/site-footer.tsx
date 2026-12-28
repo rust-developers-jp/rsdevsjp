@@ -9,7 +9,7 @@ const footerLinks = {
     { label: "Blog", href: "/blog" },
     {
       label: "Contact",
-      href: "mailto:contact@mail.rust-lang.jp",
+      href: "mailto:contact@rust-lang.jp",
     },
   ],
   Projects: [
